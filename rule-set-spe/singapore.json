@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "failoverstarhub.akamaized.net",
+        "mewatch.sg",
+        "scvm1sc0-ssm.anycast.nagra.com",
+        "starhubgo.com",
+        "starhubtvplus.com"
+      ]
+    }
+  ]
+}

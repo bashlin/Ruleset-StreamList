@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "1ok961aaca.execute-api.eu-west-1.amazonaws.com",
+        "dicelaboratory.com",
+        "diceplatform.com",
+        "imggaming.com",
+        "imggaming.s3-eu-west-1.amazonaws.com",
+        "pndsn.com",
+        "setantasports.com",
+        "ux1kpaebv0.execute-api.eu-west-1.amazonaws.com"
+      ]
+    }
+  ]
+}
