@@ -34,11 +34,12 @@ jobs:
 
       - name: Configure Git
         run: |
+          rm -f stream.list.json
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
           git add rule-set-full rule-set-spe
-          git stash push -u -m "Stash rule-set folders from main"
+          git stash push -m "Stash rule-set folders from main" rule-set-full rule-set-spe
 
           if git ls-remote --exit-code --heads origin rule-set; then
             echo "Branch rule-set exists. Fetching..."
@@ -52,8 +53,8 @@ jobs:
       - name: Restore stashed files and commit
         run: |
           git stash pop
-          git commit -m "Update rule sets"
-
-      - name: Push to rule-set branch
-        run: |
-          git push -u origin rule-set
+          
+          if ! git diff --exit-code; then
+            git commit -m "Update rule sets"
+            git push -u origin rule-set
+          fi
