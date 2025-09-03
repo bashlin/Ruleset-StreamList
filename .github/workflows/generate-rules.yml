@@ -55,8 +55,6 @@ jobs:
       - name: Restore stashed files and commit
         run: |
           git stash pop
-          
-          if ! git diff --exit-code; then
-            git commit -m "Update rule sets"
-            git push -u origin rule-set
-          fi
+
+          git commit -m "Update rule sets"
+          git push -u origin rule-set
