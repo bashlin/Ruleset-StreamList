@@ -42,7 +42,6 @@ jobs:
 
           if git ls-remote --exit-code --heads origin rule-set; then
             echo "Branch rule-set exists. Fetching..."
-            git fetch origin rule-set
             git checkout rule-set
           else
             echo "Branch rule-set does not exist. Creating and checking out a new branch."
