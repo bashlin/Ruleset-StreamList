@@ -36,8 +36,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add rule-set-full
-          git add rule-set-spe
+          git add rule-set-full/ rule-set-spe/
           git commit -m "Update rule sets"
 
           if git ls-remote --exit-code --heads origin rule-set; then
