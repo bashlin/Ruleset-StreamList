@@ -36,16 +36,23 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add rule-set-full/ rule-set-spe/
-          git commit -m "Update rule sets"
+
+          git add rule-set-full rule-set-spe
+          git stash push -u -m "Stash rule-set folders from main"
 
           if git ls-remote --exit-code --heads origin rule-set; then
             echo "Branch rule-set exists. Fetching..."
+            git fetch origin rule-set
             git checkout rule-set
           else
             echo "Branch rule-set does not exist. Creating and checking out a new branch."
             git checkout -b rule-set
           fi
+
+      - name: Restore stashed files and commit
+        run: |
+          git stash pop
+          git commit -m "Update rule sets"
 
       - name: Push to rule-set branch
         run: |
