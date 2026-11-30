@@ -64,7 +64,7 @@ try {
     const streamList = JSON.parse(fs.readFileSync('stream.list.json', 'utf8'));
 
     let ruleinfos = [
-        ruleinfo("hongkong", "Hong Kong Media", [], ["BiliBili"]),
+        ruleinfo("hongkong", "Hong Kong Media", [], ["BiliBili", "HBO / Max"]),
         ruleinfo("taiwan", "Taiwan Media", [], ["BiliBili"]),
         ruleinfo("japan", "Japan Media", [], []),
         ruleinfo("singapore", "SouthEastAsia media", ["SG:meWATCH", "SG:StarHub"], []),
