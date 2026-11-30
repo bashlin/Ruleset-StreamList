@@ -3,19 +3,27 @@
   "rules": [
     {
       "domain_suffix": [
+        "aisandbox-pa.googleapis.com",
         "aistudio.google.com",
+        "alkalicore-pa.clients6.google.com",
         "alkalimakersuite-pa.clients6.google.com",
         "anthropic.com",
         "chatgpt.com",
         "claude.ai",
-        "copilot.microsoft.com",
+        "claude.com",
         "gemini.google.com",
+        "geminiweb-pa.clients.google.com",
+        "geminiweb-pa.clients6.google.com",
         "generativelanguage.googleapis.com",
         "oaistatic.com",
         "oaiusercontent.com",
         "openai.com",
         "proactivebackend-pa.googleapis.com",
-        "sora.com"
+        "robinfrontend-pa.googleapis.com",
+        "signaler-pa.clients6.google.com",
+        "sora.com",
+        "waa-pa.clients6.google.com",
+        "webchannel-alkalimakersuite-pa.clients6.google.com"
       ]
     }
   ]
