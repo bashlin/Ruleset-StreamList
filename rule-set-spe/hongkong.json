@@ -3,10 +3,24 @@
   "rules": [
     {
       "domain_suffix": [
+        "discomax.com",
+        "hbo.com",
+        "hbogo.com",
+        "hbomax.com",
+        "hbomaxcdn.com",
+        "hbonow.com",
+        "hoy.tv",
+        "max.com",
+        "maxgo.com",
         "mytvsuper.com",
         "mytvsuperlimited.hb.omtrdc.net",
         "mytvsuperlimited.sc.omtrdc.net",
-        "tvb.com"
+        "now.com",
+        "nowe.com",
+        "nowestatic.com",
+        "tvb.com",
+        "viu.now.com",
+        "viu.tv"
       ]
     }
   ]
