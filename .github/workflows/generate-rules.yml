@@ -8,11 +8,17 @@ on:
     - cron: '0 12 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: generate-rules
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
 jobs:
   generate_rules:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 10
     steps:
       - name: Checkout main branch
         uses: actions/checkout@v5
@@ -24,41 +30,53 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch stream.list.json
+      - name: Generate rule sets
         run: |
-          curl -o stream.list.json "https://raw.githubusercontent.com/1-stream/1stream-public-utils/main/stream.list.json"
+          set -euo pipefail
+          node rule-set-full.js
+          node rule-set-spe.js
 
-      - name: Run rule-set-full.js script
-        run: node rule-set-full.js
-
-      - name: Run rule-set-spe.js script
-        run: node rule-set-spe.js
-
-      - name: Commit generated rules to rule-set branch
+      - name: Publish generated rule sets to rule-set branch
         run: |
           set -euo pipefail
 
-          rm -f stream.list.json
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          branch="rule-set"
+          # 输出目录、源文件名都以 config.json 为准，脚本里不重复硬编码
+          full_dir="$(node -p "const c = require('./config.json'); (c.full && c.full.outputDir) || 'rule-set-full'")"
+          spe_dir="$(node -p "const c = require('./config.json'); (c.spe && c.spe.outputDir) || 'rule-set-spe'")"
+          source_file="$(node -p "const c = require('./config.json'); (typeof c.source === 'string' ? 'stream.list.json' : (c.source && c.source.file) || 'stream.list.json')")"
 
+          for dir in "$full_dir" "$spe_dir"; do
+            if [ ! -d "$dir" ]; then
+              echo "::error::生成目录不存在: $dir"
+              exit 1
+            fi
+          done
+
+          # 生成结果先打包并移走，切到 rule-set 分支后再还原，避免未跟踪文件挡住 checkout
           backup_dir="$(mktemp -d)"
-          cp -a rule-set-full rule-set-spe "$backup_dir/"
+          tar -czf "$backup_dir/rulesets.tar.gz" "$full_dir" "$spe_dir"
+          rm -rf "$full_dir" "$spe_dir"
+          rm -f "$source_file"
 
-          if git ls-remote --exit-code --heads origin rule-set >/dev/null 2>&1; then
-            git fetch origin rule-set
-            git checkout -f -B rule-set origin/rule-set
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch --depth=1 origin "$branch"
+            git checkout -f -B "$branch" FETCH_HEAD
           else
-            git checkout -b rule-set
+            git checkout --orphan "$branch"
+            git rm -rf --quiet .
           fi
 
-          rm -rf rule-set-full rule-set-spe
-          cp -a "$backup_dir/rule-set-full" "$backup_dir/rule-set-spe" .
-
-          git add -A rule-set-full rule-set-spe
-          if ! git diff --cached --quiet; then
-            git commit -m "Update rule sets"
-            git push -u origin rule-set
-          else
-            echo "No rule set changes to commit."
+          rm -rf "$full_dir" "$spe_dir"
+          tar -xzf "$backup_dir/rulesets.tar.gz" -C .
+          git add -A "$full_dir" "$spe_dir"
+          if git diff --cached --quiet; then
+            echo "规则集无变化，跳过提交。"
+            exit 0
           fi
+
+          git commit -m "chore: update rule sets ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+          git push origin "$branch"
