@@ -3,24 +3,42 @@
   "rules": [
     {
       "domain_suffix": [
+        "api.biliapi.com",
+        "api.biliapi.net",
+        "api.bilibili.com",
+        "app.biliapi.com",
+        "app.biliapi.net",
+        "app.bilibili.com",
         "discomax.com",
+        "grpc.biliapi.net",
         "hbo.com",
         "hbogo.com",
         "hbomax.com",
         "hbomaxcdn.com",
         "hbonow.com",
         "hoy.tv",
+        "hoy.tv",
         "max.com",
         "maxgo.com",
         "mytvsuper.com",
+        "mytvsuper.com",
+        "mytvsuperlimited.hb.omtrdc.net",
         "mytvsuperlimited.hb.omtrdc.net",
         "mytvsuperlimited.sc.omtrdc.net",
+        "mytvsuperlimited.sc.omtrdc.net",
+        "now.com",
         "now.com",
         "nowe.com",
+        "nowe.com",
+        "nowestatic.com",
         "nowestatic.com",
         "tvb.com",
+        "tvb.com",
         "viu.now.com",
-        "viu.tv"
+        "viu.now.com",
+        "viu.tv",
+        "viu.tv",
+        "www.bilibili.com"
       ]
     }
   ]
