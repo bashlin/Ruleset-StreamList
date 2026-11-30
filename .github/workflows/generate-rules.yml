@@ -15,49 +15,50 @@ jobs:
       contents: write
     steps:
       - name: Checkout main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '18'
+          node-version: '22'
 
       - name: Fetch stream.list.json
         run: |
           curl -o stream.list.json "https://raw.githubusercontent.com/1-stream/1stream-public-utils/main/stream.list.json"
-          
+
       - name: Run rule-set-full.js script
         run: node rule-set-full.js
 
       - name: Run rule-set-spe.js script
         run: node rule-set-spe.js
 
-      - name: Configure Git
+      - name: Commit generated rules to rule-set branch
         run: |
+          set -euo pipefail
+
           rm -f stream.list.json
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add rule-set-full rule-set-spe
-          git stash push -m "Stash rule-set folders from main" rule-set-full rule-set-spe
+          backup_dir="$(mktemp -d)"
+          cp -a rule-set-full rule-set-spe "$backup_dir/"
 
-          if git ls-remote --exit-code --heads origin rule-set; then
-            echo "Branch rule-set exists. Fetching..."
+          if git ls-remote --exit-code --heads origin rule-set >/dev/null 2>&1; then
             git fetch origin rule-set
-            git checkout rule-set
+            git checkout -f -B rule-set origin/rule-set
           else
-            echo "Branch rule-set does not exist. Creating and checking out a new branch."
             git checkout -b rule-set
           fi
 
-      - name: Restore stashed files and commit
-        run: |
-          git stash pop
-          
-          STAGED_COUNT=$(git diff --staged --name-only | wc -l)
-          if [ "$STAGED_COUNT" -gt 0 ]; then
+          rm -rf rule-set-full rule-set-spe
+          cp -a "$backup_dir/rule-set-full" "$backup_dir/rule-set-spe" .
+
+          git add -A rule-set-full rule-set-spe
+          if ! git diff --cached --quiet; then
             git commit -m "Update rule sets"
             git push -u origin rule-set
+          else
+            echo "No rule set changes to commit."
           fi
