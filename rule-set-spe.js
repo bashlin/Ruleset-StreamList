@@ -65,7 +65,7 @@ try {
 
     let ruleinfos = [
         ruleinfo("hongkong", "Hong Kong Media", [], ["BiliBili", "HBO / Max"]),
-        ruleinfo("taiwan", "Taiwan Media", [], ["BiliBili"]),
+        ruleinfo("taiwan", "Taiwan Media", [], ["BiliBili", "HBO / Max"]),
         ruleinfo("japan", "Japan Media", [], []),
         ruleinfo("singapore", "SouthEastAsia media", ["SG:meWATCH", "SG:StarHub"], []),
         ruleinfo("malaysia", "SouthEastAsia media", ["MY:sooka"], []),
