@@ -1,9 +1,0 @@
-# 本地缓存的源文件
-stream.list.json
-
-# 生成产物（发布到 rule-set 分支，不在 main 跟踪）
-rule-set-full/
-rule-set-spe/
-
-# 依赖目录
-node_modules/
