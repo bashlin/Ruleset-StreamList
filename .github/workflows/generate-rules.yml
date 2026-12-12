@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: '0 12 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: '忽略“源文件未更新”检测并强制重新生成（仍会检查源文件是否存在）'
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: generate-rules
@@ -30,13 +36,98 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Generate rule sets
+      - name: Run tests
+        run: node --test
+
+      - name: Check source availability and updates
+        id: check_source
         run: |
           set -euo pipefail
-          node rule-set-full.js
-          node rule-set-spe.js
+          branch="rule-set"
+          full_dir="$(node -p "const c = require('./config.json'); (c.full && c.full.outputDir) || 'rule-set-full'")"
+          spe_dir="$(node -p "const c = require('./config.json'); (c.spe && c.spe.outputDir) || 'rule-set-spe'")"
+
+          prev_dir="$RUNNER_TEMP/prev-reports"
+          mkdir -p "$prev_dir"
+
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch --depth=1 origin "$branch"
+            git show "FETCH_HEAD:$full_dir/report.json" > "$prev_dir/full-report.json" 2>/dev/null || rm -f "$prev_dir/full-report.json"
+            git show "FETCH_HEAD:$spe_dir/report.json" > "$prev_dir/spe-report.json" 2>/dev/null || rm -f "$prev_dir/spe-report.json"
+          fi
+
+          args=(
+            --prev-full "$prev_dir/full-report.json"
+            --prev-spe "$prev_dir/spe-report.json"
+            --meta-out "$RUNNER_TEMP/source-meta.json"
+            --github-output "$GITHUB_OUTPUT"
+          )
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force == true }}" = "true" ]; then
+            args+=(--force)
+          fi
+
+          node check-source.js "${args[@]}"
+
+      - name: Skip notice when source is missing or unchanged
+        if: steps.check_source.outputs.should_generate != 'true'
+        run: |
+          if [ "${{ steps.check_source.outputs.status }}" = "missing" ]; then
+            echo "::warning::源文件不存在，已跳过规则集更新与转换。"
+          else
+            echo "::notice::源文件距离上次生成未发生更新，已跳过规则集更新与转换。"
+          fi
+
+      - name: Install sing-box and mihomo
+        if: steps.check_source.outputs.should_generate == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          bin_dir="$HOME/.local/bin"
+          mkdir -p "$bin_dir"
+          echo "$bin_dir" >> "$GITHUB_PATH"
+
+          tmp_dir="$(mktemp -d)"
+
+          singbox_url="$(curl -sSfL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+            | jq -r '.assets[] | select(.name | test("^sing-box-.*-linux-amd64\\.tar\\.gz$") and (test("musl") | not)) | .browser_download_url' \
+            | head -n 1)"
+          if [ -z "$singbox_url" ] || [ "$singbox_url" = "null" ]; then
+            echo "::error::无法找到 sing-box linux-amd64 下载地址"
+            exit 1
+          fi
+          curl -sSfL -o "$tmp_dir/sing-box.tar.gz" "$singbox_url"
+          mkdir -p "$tmp_dir/sing-box"
+          tar -xzf "$tmp_dir/sing-box.tar.gz" -C "$tmp_dir/sing-box" --strip-components=1
+          install -m 0755 "$tmp_dir/sing-box/sing-box" "$bin_dir/sing-box"
+          "$bin_dir/sing-box" version
+
+          mihomo_release_json="$tmp_dir/mihomo-release.json"
+          curl -sSfL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/MetaCubeX/mihomo/releases/latest -o "$mihomo_release_json"
+          mihomo_url="$(jq -r '.assets[] | select(.name | test("^mihomo-linux-amd64-v1-v.*\\.gz$")) | .browser_download_url' "$mihomo_release_json" | head -n 1)"
+          if [ -z "$mihomo_url" ] || [ "$mihomo_url" = "null" ]; then
+            mihomo_url="$(jq -r '.assets[] | select(.name | test("^mihomo-linux-amd64-compatible-v.*\\.gz$")) | .browser_download_url' "$mihomo_release_json" | head -n 1)"
+          fi
+          if [ -z "$mihomo_url" ] || [ "$mihomo_url" = "null" ]; then
+            echo "::error::无法找到 mihomo linux-amd64 下载地址"
+            exit 1
+          fi
+          curl -sSfL -o "$tmp_dir/mihomo.gz" "$mihomo_url"
+          gzip -dc "$tmp_dir/mihomo.gz" > "$bin_dir/mihomo"
+          chmod 0755 "$bin_dir/mihomo"
+          "$bin_dir/mihomo" -v
+
+          rm -rf "$tmp_dir"
+
+      - name: Generate rule sets
+        if: steps.check_source.outputs.should_generate == 'true'
+        run: |
+          set -euo pipefail
+          node rule-set-full.js --binary always --source-meta "$RUNNER_TEMP/source-meta.json"
+          node rule-set-spe.js --binary always --source-meta "$RUNNER_TEMP/source-meta.json"
 
       - name: Publish generated rule sets to rule-set branch
+        if: steps.check_source.outputs.should_generate == 'true'
         run: |
           set -euo pipefail
 

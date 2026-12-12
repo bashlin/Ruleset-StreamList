@@ -7,3 +7,4 @@ rule-set-spe/
 
 # 依赖目录
 node_modules/
+.DS_Store

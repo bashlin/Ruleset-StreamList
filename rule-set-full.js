@@ -1,9 +1,8 @@
 'use strict';
 
 /**
- * 按源文件（stream.list.json）的顶级分组生成完整规则集：
- * 每个分组一个文件，输出到 config.json 的 full.outputDir（默认 rule-set-full/），
- * 文件名由分组名转换（例如 "Hong Kong Media" -> hong-kong-media.json）。
+ * 按源文件（stream.list.json）的顶级分组生成多客户端规则集：
+ * 每个分组在各客户端子目录下生成对应格式，输出到 config.json 的 full.outputDir（默认 rule-set-full/）。
  */
 
 const {
@@ -11,18 +10,27 @@ const {
     isPlainObject,
     parseArgs,
     loadConfig,
-    loadStreamList,
+    loadStreamListForOutput,
     slugifyGroup,
     flattenDomains,
-    normalizeDomains,
-    writeRuleSet,
-    cleanStaleRuleSets,
+    writeConvertedRuleSets,
+    canonical,
 } = require('./lib/ruleset');
 
 const META = {
     name: 'node rule-set-full.js',
-    description: '按源文件的分组名生成完整规则集（含分组内全部子项域名）。',
+    description: '按源文件的分组名生成四端（sing-box / Mihomo / Surge / Quantumult X）完整规则集。',
 };
+
+function logMissingCompilerNotice(summary) {
+    if (summary.missingCompilers && summary.missingCompilers.length > 0) {
+        console.log(
+            '提示: 未检测到 ' +
+                summary.missingCompilers.join('、') +
+                ' CLI，已跳过对应二进制（.srs/.mrs）编译；其他文本与 JSON/YAML 规则集已正常生成。'
+        );
+    }
+}
 
 async function main() {
     const options = parseArgs(process.argv, META);
@@ -31,18 +39,28 @@ async function main() {
     console.log('[rule-set-full] 配置文件: ' + config.path);
     console.log('[rule-set-full] 输出目录: ' + config.full.outputDir);
 
-    const source = await loadStreamList(config, options);
+    const loaded = await loadStreamListForOutput(config, options, config.full.outputDir);
+    if (!loaded.shouldGenerate) {
+        if (loaded.status === 'missing') {
+            console.warn('[rule-set-full] 源文件不存在（' + loaded.reason + '）: ' + loaded.url + '，跳过更新转换。');
+        } else {
+            console.log('[rule-set-full] 源文件距离上次生成未发生更新（' + loaded.reason + '）: ' + loaded.url + '，跳过更新转换。');
+        }
+        return;
+    }
+
+    const source = loaded.data;
 
     const groupNames = Object.keys(source).filter((key) => isPlainObject(source[key]));
-    const skipped = Object.keys(source).length - groupNames.length;
-    if (skipped > 0) {
-        console.warn('跳过 ' + skipped + ' 个非对象顶级项（无法识别为分组）');
+    const skippedTop = Object.keys(source).length - groupNames.length;
+    if (skippedTop > 0) {
+        console.warn('跳过 ' + skippedTop + ' 个非对象顶级项（无法识别为分组）');
     }
     if (groupNames.length === 0) {
         throw new ConfigError('源文件里没有可用的分组（顶级值必须是对象）');
     }
 
-    const entries = [];
+    const ruleSets = [];
     const usedFiles = new Map();
     for (const group of groupNames) {
         const baseName = slugifyGroup(group);
@@ -56,36 +74,59 @@ async function main() {
         }
         usedFiles.set(fileName, group);
 
-        const { domains, dropped } = normalizeDomains(flattenDomains(source[group]));
-        if (dropped > 0) {
-            console.warn('分组 "' + group + '" 忽略 ' + dropped + ' 条非法域名');
+        const ruleSet = canonical.buildCanonicalFromStreamValues({
+            name: group,
+            baseName: baseName,
+            values: flattenDomains(source[group]),
+            metadata: {
+                source: config.source.file,
+                group: group,
+            },
+        });
+
+        if (ruleSet.dropped.length > 0) {
+            console.warn('分组 "' + group + '" 忽略 ' + ruleSet.dropped.length + ' 条非法规则');
         }
-        if (domains.length === 0) {
-            console.warn('分组 "' + group + '" 没有可用域名，将生成空规则集');
+        if (ruleSet.totalCount === 0) {
+            console.warn('分组 "' + group + '" 没有可用规则，将生成空规则集');
         }
 
-        entries.push({ group: group, fileName: fileName, domains: domains });
+        ruleSets.push(ruleSet);
     }
 
-    const keepNames = new Set();
-    let total = 0;
-    for (const entry of entries) {
-        const { file, count } = writeRuleSet(config.full.outputDir, entry.fileName, entry.domains);
-        keepNames.add(entry.fileName);
-        total += count;
-        console.log('  ' + entry.group + ' -> ' + file + '（' + count + ' 条）');
+    const summary = writeConvertedRuleSets(config.full.outputDir, ruleSets, config, {
+        ...options,
+        sourceMeta: loaded.sourceMeta,
+    });
+
+    for (const item of summary.ruleSetResults) {
+        const rs = item.ruleSet;
+        const targetInfo = Object.entries(item.convertedByTarget)
+            .map(([target, res]) => target + ':' + res.convertedCount)
+            .join(', ');
+        console.log('  ' + rs.name + ' (' + rs.baseName + ') -> ' + rs.totalCount + ' 条规范化规则 [' + targetInfo + ']');
     }
 
-    const removed = cleanStaleRuleSets(config.full.outputDir, keepNames);
-    if (removed.length > 0) {
-        console.log('清理旧文件: ' + removed.join(', '));
+    logMissingCompilerNotice(summary);
+
+    if (summary.removedFiles.length > 0) {
+        console.log('清理旧文件: ' + summary.removedFiles.join(', '));
     }
 
-    console.log('[rule-set-full] 完成: ' + entries.length + ' 个分组, ' + total + ' 条规则');
+    console.log(
+        '[rule-set-full] 完成: ' +
+            ruleSets.length +
+            ' 个分组, ' +
+            summary.filesWritten +
+            ' 个规则文件, ' +
+            summary.binariesCompiled +
+            ' 个二进制文件, 报告: ' +
+            summary.reportPath
+    );
 }
 
 main().catch((error) => {
-    if (error instanceof ConfigError) {
+    if (error instanceof ConfigError || error instanceof canonical.CanonicalError) {
         console.error('配置错误: ' + error.message);
     } else {
         console.error('生成失败: ' + (error && error.message ? error.message : error));

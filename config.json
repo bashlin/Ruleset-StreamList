@@ -3,6 +3,27 @@
     "url": "https://raw.githubusercontent.com/1-stream/1stream-public-utils/main/stream.list.json",
     "file": "stream.list.json"
   },
+  "targets": {
+    "sing-box": {
+      "enabled": true,
+      "version": 3
+    },
+    "mihomo": {
+      "enabled": true,
+      "behaviors": ["classical", "domain", "ipcidr"],
+      "emitEmptyIpcidr": false
+    },
+    "surge": {
+      "enabled": true,
+      "formats": ["rule-set", "domain-set"]
+    },
+    "quantumult-x": {
+      "enabled": true,
+      "policy": "proxy"
+    }
+  },
+  "binary": "auto",
+  "legacyRootJson": true,
   "full": {
     "outputDir": "rule-set-full"
   },
