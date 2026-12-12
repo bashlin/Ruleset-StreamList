@@ -1,0 +1,6 @@
+payload:
+  - 'DOMAIN-SUFFIX,failoverstarhub.akamaized.net'
+  - 'DOMAIN-SUFFIX,mewatch.sg'
+  - 'DOMAIN-SUFFIX,scvm1sc0-ssm.anycast.nagra.com'
+  - 'DOMAIN-SUFFIX,starhubgo.com'
+  - 'DOMAIN-SUFFIX,starhubtvplus.com'

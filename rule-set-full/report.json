@@ -1,0 +1,1449 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://raw.githubusercontent.com/1-stream/1stream-public-utils/main/stream.list.json",
+    "etag": "W/\"9ff82bca9d972497b4eef6667e44afb63226891cc0c840b09f3f4875df2782cb\"",
+    "lastModified": null,
+    "sha256": "d4bb5e02f03f77a3633fd61897d671d499e62366396844a48921474f6c7eb373"
+  },
+  "targets": [
+    "sing-box",
+    "mihomo",
+    "surge",
+    "quantumult-x"
+  ],
+  "binaryMode": "always",
+  "legacyRootJson": true,
+  "compilers": {
+    "sing-box": {
+      "available": true,
+      "version": "sing-box version 1.14.9"
+    },
+    "mihomo": {
+      "available": true,
+      "version": "Mihomo Meta v1.19.34 linux amd64 with go1.26.11 Wed Nov 11 06:48:46 UTC 2026"
+    }
+  },
+  "summary": {
+    "ruleSetCount": 16,
+    "filesWritten": 112,
+    "binariesCompiled": 32,
+    "binariesSkipped": 0,
+    "skippedRulesCount": 0
+  },
+  "ruleSets": [
+    {
+      "name": "AI Platform",
+      "baseName": "ai-platform",
+      "policy": null,
+      "totalInputRules": 21,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "AI Platform",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "ai-platform.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 21,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/ai-platform.json",
+              "format": "source",
+              "ruleCount": 21,
+              "sha256": "2a3d53420641b00125a72ec35d6f20e28a84e9f72236e36813303dee840570e0",
+              "binary": {
+                "path": "sing-box/ai-platform.srs",
+                "status": "compiled",
+                "sha256": "2dba424a5d872c230234a956576a703df01733d9a78c195dc6d16346221b5c8b"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 21,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/ai-platform.yaml",
+              "format": "classical",
+              "ruleCount": 21,
+              "sha256": "00b62c974be163df9b4f7969ca5e589fe660c80536603e5ace5db943dc828183"
+            },
+            {
+              "path": "mihomo/domain/ai-platform.yaml",
+              "format": "domain",
+              "ruleCount": 21,
+              "sha256": "34984b8e40a1fe399aa721a6dc1b9ef249de8f05d6fe66e5adbf0d3a71820b89",
+              "binary": {
+                "path": "mihomo/domain/ai-platform.mrs",
+                "status": "compiled",
+                "sha256": "0f327a5d7b98bbd579fa0eb9e65d951723a40a337e1b30a382c50c296cb9f983"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 21,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/ai-platform.list",
+              "format": "rule-set",
+              "ruleCount": 21,
+              "sha256": "6ae25ac5adbb9e1cc4eeed2ad3f1b2459a229bf8ecaddc5071e27efc5eb9ae4d"
+            },
+            {
+              "path": "surge/domain-set/ai-platform.txt",
+              "format": "domain-set",
+              "ruleCount": 21,
+              "sha256": "0f9aaa1b27a9a9ffa217c40f7d60c6623fd2ed40a4f86cd7331df2c697cd1921"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 21,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/ai-platform.list",
+              "format": "filter",
+              "ruleCount": 21,
+              "sha256": "e3ed8b7afb7bb9043b9575b4ce897bcfaed619e9191dafbf99f20c56e6dabcaf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Canada Media",
+      "baseName": "canada-media",
+      "policy": null,
+      "totalInputRules": 10,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Canada Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "canada-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/canada-media.json",
+              "format": "source",
+              "ruleCount": 10,
+              "sha256": "eafb394c88e3e35254052a42ca4f624efcc9f2b963d131ab0061355f3e2a2ce7",
+              "binary": {
+                "path": "sing-box/canada-media.srs",
+                "status": "compiled",
+                "sha256": "c224248481ba9fae89f62b79abe15fec76aa57f6976f21a3a20685757cf4299c"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/canada-media.yaml",
+              "format": "classical",
+              "ruleCount": 10,
+              "sha256": "c7887133de732596c99e05042e646d07eb76150705c15489bb1a034503637cda"
+            },
+            {
+              "path": "mihomo/domain/canada-media.yaml",
+              "format": "domain",
+              "ruleCount": 10,
+              "sha256": "96e95e9df403f86e1080c8e5b423ec053176db17abde4fe59b39d4913cf50cd6",
+              "binary": {
+                "path": "mihomo/domain/canada-media.mrs",
+                "status": "compiled",
+                "sha256": "b340186103c65ad9651279a3a3ea6e4ca7e204f3351adb079a14475b129f4dfe"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/canada-media.list",
+              "format": "rule-set",
+              "ruleCount": 10,
+              "sha256": "5e895a97ca86a6c39414ce77458e5dc494ad07d10605e6e5cfed81ce81cbb53c"
+            },
+            {
+              "path": "surge/domain-set/canada-media.txt",
+              "format": "domain-set",
+              "ruleCount": 10,
+              "sha256": "507f0ee1da8ba133bc184fb2eef40516a1da4cd92969fbd203bfe926d494a15e"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/canada-media.list",
+              "format": "filter",
+              "ruleCount": 10,
+              "sha256": "c626dc517329a490a7b859337daa2065d8d3a150317af1bd3eb6518af1b7ca83"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "China Media",
+      "baseName": "china-media",
+      "policy": null,
+      "totalInputRules": 42,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "China Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "china-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 42,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/china-media.json",
+              "format": "source",
+              "ruleCount": 42,
+              "sha256": "7a05748ad30c960bcc59debde4a0b795e2c855b56c785711c5179b366e76999e",
+              "binary": {
+                "path": "sing-box/china-media.srs",
+                "status": "compiled",
+                "sha256": "248e43a5306451de3e8f506921e40988275639f8f564db35297311f7059e619b"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 42,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/china-media.yaml",
+              "format": "classical",
+              "ruleCount": 42,
+              "sha256": "ef3ab22da71da8c6056eaa5246f8a24b9b0af5a00759507c0f1456d9c2445d18"
+            },
+            {
+              "path": "mihomo/domain/china-media.yaml",
+              "format": "domain",
+              "ruleCount": 42,
+              "sha256": "3defc796fd75907c8fd3d77f5338e587a2a965dc6a862c1bbd8ca09c4bd9a500",
+              "binary": {
+                "path": "mihomo/domain/china-media.mrs",
+                "status": "compiled",
+                "sha256": "2588cabf9952b0b241ab55d6986d00fac51f96e83ce2d3b99a76bf00ea322069"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 42,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/china-media.list",
+              "format": "rule-set",
+              "ruleCount": 42,
+              "sha256": "c3d2b364c4f88d6673820e2faf83c1d39016e3fac00deabec1c26cef19c1dbe6"
+            },
+            {
+              "path": "surge/domain-set/china-media.txt",
+              "format": "domain-set",
+              "ruleCount": 42,
+              "sha256": "197bbe6efe055e5b33d14d94d19645fafbc67630680c7af5406b910c38b09b3d"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 42,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/china-media.list",
+              "format": "filter",
+              "ruleCount": 42,
+              "sha256": "52bd523d73cd1059f653f4d7cf5b5b0acedca85b5094909acc03d8b292a2d377"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Europe Media",
+      "baseName": "europe-media",
+      "policy": null,
+      "totalInputRules": 98,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Europe Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "europe-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 98,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/europe-media.json",
+              "format": "source",
+              "ruleCount": 98,
+              "sha256": "4b5a8e2018f1a80e00109d7c442442156d5eefa0ef237707b99ade2dfaff96d7",
+              "binary": {
+                "path": "sing-box/europe-media.srs",
+                "status": "compiled",
+                "sha256": "b4baf6cf19b6ecc2b2e6dc1c3662fe195065b7412117bd86f090ecaa5588df8d"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 98,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/europe-media.yaml",
+              "format": "classical",
+              "ruleCount": 98,
+              "sha256": "8dcfef2586f4deec9a0afa12545bd2684218f5452be5519775deb34283225feb"
+            },
+            {
+              "path": "mihomo/domain/europe-media.yaml",
+              "format": "domain",
+              "ruleCount": 98,
+              "sha256": "4530cff05ea12b0e9c57c47ae5f0058ae93171250d5e5f3e4e88893cb5f5035f",
+              "binary": {
+                "path": "mihomo/domain/europe-media.mrs",
+                "status": "compiled",
+                "sha256": "964c670b30645bb5d4ded4b2dd0daa68beb831f020cbc623dcc559046f888f38"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 98,
+          "skipped": [],
+          "warnings": [
+            "Surge DOMAIN-SET 不支持单标签顶级域后缀: .bbc"
+          ],
+          "files": [
+            {
+              "path": "surge/rule-set/europe-media.list",
+              "format": "rule-set",
+              "ruleCount": 98,
+              "sha256": "a07a41e344b1f29a35f4e5616936f8d9b4f556714a40d92d3986ea82a9573d1f"
+            },
+            {
+              "path": "surge/domain-set/europe-media.txt",
+              "format": "domain-set",
+              "ruleCount": 98,
+              "sha256": "c9c756c4f5bcf3b2a75d46e44665f2748c3a81333e48adf36cafa7b68cc90032",
+              "warnings": [
+                "Surge DOMAIN-SET 不支持单标签顶级域后缀: .bbc"
+              ]
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 98,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/europe-media.list",
+              "format": "filter",
+              "ruleCount": 98,
+              "sha256": "7a1203f3e224019fa70d9a67ed7c80039242834ef8e9d0ebb2b835aeccd603a2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Global Plaform",
+      "baseName": "global-plaform",
+      "policy": null,
+      "totalInputRules": 83,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Global Plaform",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "global-plaform.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 83,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/global-plaform.json",
+              "format": "source",
+              "ruleCount": 83,
+              "sha256": "113a34c79e312e603d12c858aba778432bbc5b984110cd6d94ed8c071eb623a4",
+              "binary": {
+                "path": "sing-box/global-plaform.srs",
+                "status": "compiled",
+                "sha256": "bb99850b32faacb3e7082507290a73548f27d15654050d95c72bbfca5fbbeb33"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 83,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/global-plaform.yaml",
+              "format": "classical",
+              "ruleCount": 83,
+              "sha256": "6fa260b2a685b4fe182e5a7fc5b22e586589a44beec0f7b0ac8d31ddf1998f65"
+            },
+            {
+              "path": "mihomo/domain/global-plaform.yaml",
+              "format": "domain",
+              "ruleCount": 83,
+              "sha256": "54f2b2bcb8b8c058ee8c7bed49db67c280090ef0270d7aed85f6b72f2154074e",
+              "binary": {
+                "path": "mihomo/domain/global-plaform.mrs",
+                "status": "compiled",
+                "sha256": "0a5d29007db9044f13bcf24c6c2175b3f733fd6504ee45f42d06f87f9b06afc0"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 83,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/global-plaform.list",
+              "format": "rule-set",
+              "ruleCount": 83,
+              "sha256": "cb62dfa867be7f87e4a16882f88f1e75991b7724921e99952015e0d2ac63b581"
+            },
+            {
+              "path": "surge/domain-set/global-plaform.txt",
+              "format": "domain-set",
+              "ruleCount": 83,
+              "sha256": "6e094924c68ff548c25dd4f45317f113472bfc0a53d3d71b88f564c6f3d1efcf"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 83,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/global-plaform.list",
+              "format": "filter",
+              "ruleCount": 83,
+              "sha256": "69538d4f74791fb45ff36c63250d87fcb87694ab9a7062a2bcb75c52c500b693"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hong Kong Media",
+      "baseName": "hong-kong-media",
+      "policy": null,
+      "totalInputRules": 26,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Hong Kong Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "hong-kong-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 26,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/hong-kong-media.json",
+              "format": "source",
+              "ruleCount": 26,
+              "sha256": "c388861a1972a9c17edab4101becb3b44cd30295df6c2374e49e7426096bf322",
+              "binary": {
+                "path": "sing-box/hong-kong-media.srs",
+                "status": "compiled",
+                "sha256": "16b2236501f09cc979f583246c072d91c1a60048e7a470863599fc4261bb5bf8"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 26,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/hong-kong-media.yaml",
+              "format": "classical",
+              "ruleCount": 26,
+              "sha256": "2482a16e9855e6147e1b54a67235e3e238066eca0aded61dc5564087d60d04c9"
+            },
+            {
+              "path": "mihomo/domain/hong-kong-media.yaml",
+              "format": "domain",
+              "ruleCount": 26,
+              "sha256": "3f43df90525809dcc0c1ba65f87442c0178f7f4eb8271c9c9bc2f705d9edb999",
+              "binary": {
+                "path": "mihomo/domain/hong-kong-media.mrs",
+                "status": "compiled",
+                "sha256": "c0163ef83525321253c7ba8d6ec90900a743626f0937b35a24264ad13810c9de"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 26,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/hong-kong-media.list",
+              "format": "rule-set",
+              "ruleCount": 26,
+              "sha256": "b65292683531d78757e90644a3fe2621af13bac0557392638959652f054490b5"
+            },
+            {
+              "path": "surge/domain-set/hong-kong-media.txt",
+              "format": "domain-set",
+              "ruleCount": 26,
+              "sha256": "f93578bff7fbb31b7178c81eaf3cf0b591da3567699c0d0b7f0db743d22454d7"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 26,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/hong-kong-media.list",
+              "format": "filter",
+              "ruleCount": 26,
+              "sha256": "b3ad232e021bf985dec5f14878cf7cca0a1832265ecbd32ff8ca240189598b8c"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Indian Media",
+      "baseName": "indian-media",
+      "policy": null,
+      "totalInputRules": 1,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Indian Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "indian-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 1,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/indian-media.json",
+              "format": "source",
+              "ruleCount": 1,
+              "sha256": "01f3fca61c8e5f14cbfe14ec18583aee9326d88de8edc5d65f3e5a5af6716589",
+              "binary": {
+                "path": "sing-box/indian-media.srs",
+                "status": "compiled",
+                "sha256": "6b1f738ea4165d92511463821d04bf6114662475029810ec1fd0ade762902593"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 1,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/indian-media.yaml",
+              "format": "classical",
+              "ruleCount": 1,
+              "sha256": "8cba0dafc80e09a3303fc4b06e6cdcecbaa8457b29014b1e2ba2419fc15075b2"
+            },
+            {
+              "path": "mihomo/domain/indian-media.yaml",
+              "format": "domain",
+              "ruleCount": 1,
+              "sha256": "035cc62043b218b7e8e025c30aec4937e7171039b684a2e439b35ffc3c9661f6",
+              "binary": {
+                "path": "mihomo/domain/indian-media.mrs",
+                "status": "compiled",
+                "sha256": "4bce15880aed4078016d164a2b729527a77ee1c2a9c1019b9623b6671644a533"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 1,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/indian-media.list",
+              "format": "rule-set",
+              "ruleCount": 1,
+              "sha256": "54adcc18e02a4ad1917b80bcc9c0373e5ca29ccfdcf6b53f9ffce07e815190d8"
+            },
+            {
+              "path": "surge/domain-set/indian-media.txt",
+              "format": "domain-set",
+              "ruleCount": 1,
+              "sha256": "bd839aa1c0d60189d8a528954a7ad09a19e2d6a776e35d428d89d36e0a2946a2"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 1,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/indian-media.list",
+              "format": "filter",
+              "ruleCount": 1,
+              "sha256": "7749227b779a18b2be37c10634edff945110d124adbcd1031e1489c79f8cf884"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Japan Media",
+      "baseName": "japan-media",
+      "policy": null,
+      "totalInputRules": 68,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Japan Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "japan-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/japan-media.json",
+              "format": "source",
+              "ruleCount": 68,
+              "sha256": "788ab3735fcb2ce05cb9586841d6fd93560b2e97c02bdb9e97162ea690b6f3c4",
+              "binary": {
+                "path": "sing-box/japan-media.srs",
+                "status": "compiled",
+                "sha256": "7d7bcb976be84a5a8c650dbc6cc6dfe9443e22db5b83114f2fa28f6859cc1388"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/japan-media.yaml",
+              "format": "classical",
+              "ruleCount": 68,
+              "sha256": "75ac5086daa368f1a32b33be2c252ceabbc5bf2ec90c34719dba66a8e2ac5c63"
+            },
+            {
+              "path": "mihomo/domain/japan-media.yaml",
+              "format": "domain",
+              "ruleCount": 68,
+              "sha256": "598fe89971cb25c3eafe8ab8f9fa4a53da2f1db18ec3beb9315c9621dcae6800",
+              "binary": {
+                "path": "mihomo/domain/japan-media.mrs",
+                "status": "compiled",
+                "sha256": "fbcf64206292260c15ab409f3608780cc82df61b4de82c8fcee2cab697cb7c57"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/japan-media.list",
+              "format": "rule-set",
+              "ruleCount": 68,
+              "sha256": "f8957317ebee4ae510edb8d28443dd87de6a63d3dd7887767aff89c47d04151d"
+            },
+            {
+              "path": "surge/domain-set/japan-media.txt",
+              "format": "domain-set",
+              "ruleCount": 68,
+              "sha256": "6ae3077f1c403901fb2cf7d997ab78bf282eb99a26f854c3acbd2d5dde641579"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/japan-media.list",
+              "format": "filter",
+              "ruleCount": 68,
+              "sha256": "01e6f935d0ed47ac4b3237c7df62d637542bd4aa8bfb71613cc8bee89a716a32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Korean Media",
+      "baseName": "korean-media",
+      "policy": null,
+      "totalInputRules": 12,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Korean Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "korean-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 12,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/korean-media.json",
+              "format": "source",
+              "ruleCount": 12,
+              "sha256": "82a10d94412d5d5d280f6147f723d9d1082ee8d51855985c34c7dcd4785fd28d",
+              "binary": {
+                "path": "sing-box/korean-media.srs",
+                "status": "compiled",
+                "sha256": "a12df38df5acbc43a126c282921385411c93da838892a460b9228d19ede0cd9a"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 12,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/korean-media.yaml",
+              "format": "classical",
+              "ruleCount": 12,
+              "sha256": "375dc2b2eb3ed08147fe96eeaa14aa147760c9fca534a48a9b8fbac8c05b8678"
+            },
+            {
+              "path": "mihomo/domain/korean-media.yaml",
+              "format": "domain",
+              "ruleCount": 12,
+              "sha256": "a2a46dfacbd3534748c0f5abd12c4ca1158c2560b5dd4823b74b208b54eaa89e",
+              "binary": {
+                "path": "mihomo/domain/korean-media.mrs",
+                "status": "compiled",
+                "sha256": "5c5b4832db959bd5da0e9449c6c2b5853aab7356f29f45122ffb7a0b333e6ad6"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 12,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/korean-media.list",
+              "format": "rule-set",
+              "ruleCount": 12,
+              "sha256": "6dae5c0aa90dcff9a327ce74bd77acd0633b824be8750693e8427e4609bb782f"
+            },
+            {
+              "path": "surge/domain-set/korean-media.txt",
+              "format": "domain-set",
+              "ruleCount": 12,
+              "sha256": "42a9f6254abf640f74bf5473b29206f1344be89de819b61cd977b160f16e5a34"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 12,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/korean-media.list",
+              "format": "filter",
+              "ruleCount": 12,
+              "sha256": "7493aa2caf76bb60ead85baabc5f93ed5907ed769c4492c0e59d106f0a9bbf85"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "? media",
+      "baseName": "misc-media",
+      "policy": null,
+      "totalInputRules": 8,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "? media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "misc-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 8,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/misc-media.json",
+              "format": "source",
+              "ruleCount": 8,
+              "sha256": "03ea1dc085361d8569f967649edddab036753924da3133c1e06122bc955dc589",
+              "binary": {
+                "path": "sing-box/misc-media.srs",
+                "status": "compiled",
+                "sha256": "6c32f3fb0354347ac4f77b493c091c37294bfb3a8194fd7c63da5b5fc76d3994"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 8,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/misc-media.yaml",
+              "format": "classical",
+              "ruleCount": 8,
+              "sha256": "f6fb60428c8bb32d400abb5e8a5a9ed91c9ce85c3b08e3c211c7c46aac1ade3d"
+            },
+            {
+              "path": "mihomo/domain/misc-media.yaml",
+              "format": "domain",
+              "ruleCount": 8,
+              "sha256": "08341adf02ca41a205c7081fd875234a1c89b87074c388f19997947dc8365703",
+              "binary": {
+                "path": "mihomo/domain/misc-media.mrs",
+                "status": "compiled",
+                "sha256": "eb0cb71fc1df26c90f61e64c95e931edfbb74a73a280cd5a09add1cb41f72a8f"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 8,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/misc-media.list",
+              "format": "rule-set",
+              "ruleCount": 8,
+              "sha256": "3c145e9924919ed5d3eb8e7a0def7bef7c40e74d7bda9ea4436e9c76cbcbd771"
+            },
+            {
+              "path": "surge/domain-set/misc-media.txt",
+              "format": "domain-set",
+              "ruleCount": 8,
+              "sha256": "40551814aac976c7627bda149ba3955ec12ebc210bcabefb554e54cdc41a0724"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 8,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/misc-media.list",
+              "format": "filter",
+              "ruleCount": 8,
+              "sha256": "a08d75b102664d9b48caf550a95492284d8bdf3aae564ba35a910c9e730e1004"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "North America Media",
+      "baseName": "north-america-media",
+      "policy": null,
+      "totalInputRules": 117,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "North America Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "north-america-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 117,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/north-america-media.json",
+              "format": "source",
+              "ruleCount": 117,
+              "sha256": "5cf6a36226a126375b255d43689a13b58eee0a3a33ac68ea64a4a011f41b1b6c",
+              "binary": {
+                "path": "sing-box/north-america-media.srs",
+                "status": "compiled",
+                "sha256": "6b3ffa6914fdb303e220e1db80388ca39331044b2d30c49c5b37e3ed56ad8ad9"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 117,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/north-america-media.yaml",
+              "format": "classical",
+              "ruleCount": 117,
+              "sha256": "4e0c57857751d6616d302a70208df2c4c204d4febf905dee907eb54be8a94728"
+            },
+            {
+              "path": "mihomo/domain/north-america-media.yaml",
+              "format": "domain",
+              "ruleCount": 117,
+              "sha256": "8f5bfd3c7c60e72a680d16df671dd19dbdbef283d78def6f80c3bbf6862ebba7",
+              "binary": {
+                "path": "mihomo/domain/north-america-media.mrs",
+                "status": "compiled",
+                "sha256": "ba5b0b854a2276efd56d4566a779521765cd2fdf896071ac8d728dcde9aa9c54"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 117,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/north-america-media.list",
+              "format": "rule-set",
+              "ruleCount": 117,
+              "sha256": "19bf2b3a649acca928da84e9e1b8ee25f598b0b02525bf60f060cc12e5f9dd67"
+            },
+            {
+              "path": "surge/domain-set/north-america-media.txt",
+              "format": "domain-set",
+              "ruleCount": 117,
+              "sha256": "5a411f9757928df4a2fca83a28cf9cfe3abe3db048ed284fed5291d7ccf750cd"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 117,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/north-america-media.list",
+              "format": "filter",
+              "ruleCount": 117,
+              "sha256": "194fea65927d033790f6e874fda339119f701e196702c0cd416060cf277f269b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Oceania Media",
+      "baseName": "oceania-media",
+      "policy": null,
+      "totalInputRules": 112,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Oceania Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "oceania-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 112,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/oceania-media.json",
+              "format": "source",
+              "ruleCount": 112,
+              "sha256": "c0b9092f56c518e9ca400aef466820adfc449636a1283b88d21fdd9e445fdb0e",
+              "binary": {
+                "path": "sing-box/oceania-media.srs",
+                "status": "compiled",
+                "sha256": "312affa256f5c611b6c5ba03fd644d969048e5c6e272fdfc622f7febb8f05c76"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 112,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/oceania-media.yaml",
+              "format": "classical",
+              "ruleCount": 112,
+              "sha256": "4a65d4dd40d65b0fadb4b3c193a090dc4d71fcdf73a8922dc0841f0a82b3cd60"
+            },
+            {
+              "path": "mihomo/domain/oceania-media.yaml",
+              "format": "domain",
+              "ruleCount": 112,
+              "sha256": "dda24dba67e82421731c1834d3b80e1b4d1d2f26efdc4da36c3358559c746c17",
+              "binary": {
+                "path": "mihomo/domain/oceania-media.mrs",
+                "status": "compiled",
+                "sha256": "3fe4d2c64ccb3d2de1578b829d1b9dfd19e64f0186d33679bcb2f1367c63c440"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 112,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/oceania-media.list",
+              "format": "rule-set",
+              "ruleCount": 112,
+              "sha256": "0488a99b0c200574d9e60070621459bbacd44d3994655d71a420ea3e03d73825"
+            },
+            {
+              "path": "surge/domain-set/oceania-media.txt",
+              "format": "domain-set",
+              "ruleCount": 112,
+              "sha256": "92a816ed3a21e8c2b36cf3c3a8ffa4954901a9e96b7514210fbcc7305b396f69"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 112,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/oceania-media.list",
+              "format": "filter",
+              "ruleCount": 112,
+              "sha256": "706602228aa88f989c7d85eb5a93f0752933bb41cb1115f2a51a85244915eb0c"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Others",
+      "baseName": "others",
+      "policy": null,
+      "totalInputRules": 2,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Others",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "others.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 2,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/others.json",
+              "format": "source",
+              "ruleCount": 2,
+              "sha256": "3402899d0f5b37f26f950155eb1d085dcc3e3e1b96e3f3466964053617c5f518",
+              "binary": {
+                "path": "sing-box/others.srs",
+                "status": "compiled",
+                "sha256": "2e0915c83e22d90be06c1162d9dc5ba3d288fd40afb178c4c25154447adb8de6"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 2,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/others.yaml",
+              "format": "classical",
+              "ruleCount": 2,
+              "sha256": "0b6ff67074f1fb27b242ee9067cfff141cfd4f657fb4036c452e5be236d8ee2d"
+            },
+            {
+              "path": "mihomo/domain/others.yaml",
+              "format": "domain",
+              "ruleCount": 2,
+              "sha256": "c77031cbaf112532fd71ae433e5b27195c7def1c2652158a495350158083e745",
+              "binary": {
+                "path": "mihomo/domain/others.mrs",
+                "status": "compiled",
+                "sha256": "46a2aeca73a269d5e4b414431dc10181398fd72b68337f9f3bdd3b1848a3c771"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 2,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/others.list",
+              "format": "rule-set",
+              "ruleCount": 2,
+              "sha256": "439d8f2173941c5fb0d82ec073b73277fb5145ac81aea538aaf4aef8812deec0"
+            },
+            {
+              "path": "surge/domain-set/others.txt",
+              "format": "domain-set",
+              "ruleCount": 2,
+              "sha256": "17523d4d121a64c6f80e338ac162a343e6d9f44dbff4277c194bcc3b0c62d0ec"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 2,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/others.list",
+              "format": "filter",
+              "ruleCount": 2,
+              "sha256": "abe7ade9e149c0261462d624a9a9752442343fc2726519cad1daa15d40839463"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "South America Media",
+      "baseName": "south-america-media",
+      "policy": null,
+      "totalInputRules": 10,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "South America Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "south-america-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/south-america-media.json",
+              "format": "source",
+              "ruleCount": 10,
+              "sha256": "973d993fe3baf4afc18a87a68594d2487d2a7befe7464548b79d055debca1568",
+              "binary": {
+                "path": "sing-box/south-america-media.srs",
+                "status": "compiled",
+                "sha256": "1556aca826f74813ff3a899e17e3873453169d2b1ea8bd329686a97e5a134037"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/south-america-media.yaml",
+              "format": "classical",
+              "ruleCount": 10,
+              "sha256": "bea41a2497d841dc916c4223fdfdcc6f42f77494d05138c31eff2f60dca602de"
+            },
+            {
+              "path": "mihomo/domain/south-america-media.yaml",
+              "format": "domain",
+              "ruleCount": 10,
+              "sha256": "069c099c3f04ade50aae779a507b60df9919cad7cf3ca559a842305fd6626a32",
+              "binary": {
+                "path": "mihomo/domain/south-america-media.mrs",
+                "status": "compiled",
+                "sha256": "802a3830bcc3bc3f89fb99b467d7a114d3fb2c3b82e3392d3ddcac35d540f552"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/south-america-media.list",
+              "format": "rule-set",
+              "ruleCount": 10,
+              "sha256": "2e189b13038a1729b424cc8e963ac6b114af05912a29773748a0fda3c72fd805"
+            },
+            {
+              "path": "surge/domain-set/south-america-media.txt",
+              "format": "domain-set",
+              "ruleCount": 10,
+              "sha256": "0c593973f063d07f00ab9beeb17d6bd7d1faaca4f8fd5e2c2675bad68306f84d"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/south-america-media.list",
+              "format": "filter",
+              "ruleCount": 10,
+              "sha256": "6c29abf77a69857395d62760647467e4bbba28fb6f97b1ac7187de2bcd287c11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "SouthEastAsia media",
+      "baseName": "southeastasia-media",
+      "policy": null,
+      "totalInputRules": 47,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "SouthEastAsia media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "southeastasia-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/southeastasia-media.json",
+              "format": "source",
+              "ruleCount": 47,
+              "sha256": "49613317d8e1aa7af65971373c7bc3cbbcaa6c55853345dc4d1c624b4c706fd2",
+              "binary": {
+                "path": "sing-box/southeastasia-media.srs",
+                "status": "compiled",
+                "sha256": "dd6223e2a349157993717c180860d2d5064751bd88a317206632933e04f91a89"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/southeastasia-media.yaml",
+              "format": "classical",
+              "ruleCount": 47,
+              "sha256": "3f6f6de66f4343d44704cdf1b8985239610fbad38d4369816e20ba94adf0ed1b"
+            },
+            {
+              "path": "mihomo/domain/southeastasia-media.yaml",
+              "format": "domain",
+              "ruleCount": 47,
+              "sha256": "1551d2a5d3e5873fb272de44db4ac44ebffc291d06c3431b9cad5991ec7a791b",
+              "binary": {
+                "path": "mihomo/domain/southeastasia-media.mrs",
+                "status": "compiled",
+                "sha256": "d9706b9335beebb9b86ed89675e8ea2a87f50f1982544c5119c5d0a0c2924f7b"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/southeastasia-media.list",
+              "format": "rule-set",
+              "ruleCount": 47,
+              "sha256": "218e48ad9591fc2624d608fe019fff06b98929df172deacde0d3f4d55933487e"
+            },
+            {
+              "path": "surge/domain-set/southeastasia-media.txt",
+              "format": "domain-set",
+              "ruleCount": 47,
+              "sha256": "abe3d08ff9d3f30232ee0f50555ce13ce7d0b0a9c022712c08b40f0e3518c47e"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/southeastasia-media.list",
+              "format": "filter",
+              "ruleCount": 47,
+              "sha256": "6cf86b9c7e31f4667a8cd81421f65935cda728e50ee1634a15e43f7ed0477def"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Taiwan Media",
+      "baseName": "taiwan-media",
+      "policy": null,
+      "totalInputRules": 47,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Taiwan Media",
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "taiwan-media.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/taiwan-media.json",
+              "format": "source",
+              "ruleCount": 47,
+              "sha256": "40a51fa5c4899bd5650c1797073d536bcc34fee0d83bf3adbda0496084a08bd0",
+              "binary": {
+                "path": "sing-box/taiwan-media.srs",
+                "status": "compiled",
+                "sha256": "f37a8568e1ebb6b054fffec04d5602f97719e549afa2e6eb89f237101afb791c"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/taiwan-media.yaml",
+              "format": "classical",
+              "ruleCount": 47,
+              "sha256": "e901fca62cd68addf2d1284f1dc2b69a9cdd57df80687a46775ad35c4a6f0343"
+            },
+            {
+              "path": "mihomo/domain/taiwan-media.yaml",
+              "format": "domain",
+              "ruleCount": 47,
+              "sha256": "65b56e9a1e7192843b1e009c6e534fe6c9434f694dee9081db14de4544e2868d",
+              "binary": {
+                "path": "mihomo/domain/taiwan-media.mrs",
+                "status": "compiled",
+                "sha256": "5ee5da95dc3e720de905c3c29491eab452575328f0da8576275bc59fa7979f51"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/taiwan-media.list",
+              "format": "rule-set",
+              "ruleCount": 47,
+              "sha256": "215c84dbaa1482e10fbcf2cebe9d5dcaaa0fae594623b83f6fc30ed5e6205784"
+            },
+            {
+              "path": "surge/domain-set/taiwan-media.txt",
+              "format": "domain-set",
+              "ruleCount": 47,
+              "sha256": "23cf8a66b1c881ab06ed0c4a840087a0d66bd0d0b6ce2ccb960d1641eea07497"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 47,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/taiwan-media.list",
+              "format": "filter",
+              "ruleCount": 47,
+              "sha256": "d84d4dadff3797fad189611cda314ca7989bb7e81570137cf4587788e9464d07"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

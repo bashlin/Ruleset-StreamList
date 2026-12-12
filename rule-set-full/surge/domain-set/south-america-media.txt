@@ -1,0 +1,10 @@
+.cinemax.com
+.directvgo.com
+.forthethrone.com
+.funimation.com
+.hbo.com
+.hbogo.com
+.hbomax.com
+.hbomaxcdn.com
+.hbonow.com
+.maxgo.com

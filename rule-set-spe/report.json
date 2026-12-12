@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://raw.githubusercontent.com/1-stream/1stream-public-utils/main/stream.list.json",
+    "etag": "W/\"9ff82bca9d972497b4eef6667e44afb63226891cc0c840b09f3f4875df2782cb\"",
+    "lastModified": null,
+    "sha256": "d4bb5e02f03f77a3633fd61897d671d499e62366396844a48921474f6c7eb373"
+  },
+  "targets": [
+    "sing-box",
+    "mihomo",
+    "surge",
+    "quantumult-x"
+  ],
+  "binaryMode": "always",
+  "legacyRootJson": true,
+  "compilers": {
+    "sing-box": {
+      "available": true,
+      "version": "sing-box version 1.14.9"
+    },
+    "mihomo": {
+      "available": true,
+      "version": "Mihomo Meta v1.19.34 linux amd64 with go1.26.11 Wed Nov 11 06:48:46 UTC 2026"
+    }
+  },
+  "summary": {
+    "ruleSetCount": 5,
+    "filesWritten": 35,
+    "binariesCompiled": 10,
+    "binariesSkipped": 0,
+    "skippedRulesCount": 0
+  },
+  "ruleSets": [
+    {
+      "name": "hongkong",
+      "baseName": "hongkong",
+      "policy": null,
+      "totalInputRules": 10,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Hong Kong Media",
+        "services": [
+          "Now E",
+          "Now TV",
+          "Viu.TV",
+          "MyTVSuper",
+          "HOY TV"
+        ],
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "hongkong.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/hongkong.json",
+              "format": "source",
+              "ruleCount": 10,
+              "sha256": "0bb9636710b259169c2a2270e708898b2f9637fbf7bc243bc02155bebb365a57",
+              "binary": {
+                "path": "sing-box/hongkong.srs",
+                "status": "compiled",
+                "sha256": "074f6b7d2a5241db0e1c25bea1159405f732076c852e7538fa7e36b1ca53ac3a"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/hongkong.yaml",
+              "format": "classical",
+              "ruleCount": 10,
+              "sha256": "e52fe0b4dd51790388b6ea5046b240b8153623e85da84e0f47192ba5d8ac7e33"
+            },
+            {
+              "path": "mihomo/domain/hongkong.yaml",
+              "format": "domain",
+              "ruleCount": 10,
+              "sha256": "999844baadf59df5ab11809954b7e2570e68ed30e19a073120bde1a5ff320e38",
+              "binary": {
+                "path": "mihomo/domain/hongkong.mrs",
+                "status": "compiled",
+                "sha256": "2669a8be2d17960058d9ac6a8cc449f1c419f6e54868d63f82c1181f53abadeb"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/hongkong.list",
+              "format": "rule-set",
+              "ruleCount": 10,
+              "sha256": "c98a58bb455f00d9cb9ed3ea58d293cb9fc7e7cb22c912ab05c3365c92e72eec"
+            },
+            {
+              "path": "surge/domain-set/hongkong.txt",
+              "format": "domain-set",
+              "ruleCount": 10,
+              "sha256": "69920146d688e7593ace418f711b10c74ea99fb87658e3f2d67f5f5cea546d9f"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 10,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/hongkong.list",
+              "format": "filter",
+              "ruleCount": 10,
+              "sha256": "c697c919042949f5bd6ba0a870f17c81d0dad571f53e20cbfd3a71df51a38cf5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "japan",
+      "baseName": "japan",
+      "policy": null,
+      "totalInputRules": 68,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Japan Media",
+        "services": [
+          "NHK+",
+          "DMM",
+          "Abema",
+          "NicoNico",
+          "Telasa",
+          "Paravi",
+          "U-NEXT",
+          "Hulu Japan",
+          "TVer",
+          "GYAO!",
+          "WOWOW",
+          "Videomarket",
+          "D Anime Store",
+          "Fuji TV",
+          "Radiko",
+          "Karaoke@DAM",
+          "J:com On Demand",
+          "AnimeFesta",
+          "Lemino",
+          "Rakuten TV JP",
+          "Games",
+          "Mora",
+          "Music.jp",
+          "Reads"
+        ],
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "japan.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/japan.json",
+              "format": "source",
+              "ruleCount": 68,
+              "sha256": "788ab3735fcb2ce05cb9586841d6fd93560b2e97c02bdb9e97162ea690b6f3c4",
+              "binary": {
+                "path": "sing-box/japan.srs",
+                "status": "compiled",
+                "sha256": "7d7bcb976be84a5a8c650dbc6cc6dfe9443e22db5b83114f2fa28f6859cc1388"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/japan.yaml",
+              "format": "classical",
+              "ruleCount": 68,
+              "sha256": "75ac5086daa368f1a32b33be2c252ceabbc5bf2ec90c34719dba66a8e2ac5c63"
+            },
+            {
+              "path": "mihomo/domain/japan.yaml",
+              "format": "domain",
+              "ruleCount": 68,
+              "sha256": "598fe89971cb25c3eafe8ab8f9fa4a53da2f1db18ec3beb9315c9621dcae6800",
+              "binary": {
+                "path": "mihomo/domain/japan.mrs",
+                "status": "compiled",
+                "sha256": "fbcf64206292260c15ab409f3608780cc82df61b4de82c8fcee2cab697cb7c57"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/japan.list",
+              "format": "rule-set",
+              "ruleCount": 68,
+              "sha256": "f8957317ebee4ae510edb8d28443dd87de6a63d3dd7887767aff89c47d04151d"
+            },
+            {
+              "path": "surge/domain-set/japan.txt",
+              "format": "domain-set",
+              "ruleCount": 68,
+              "sha256": "6ae3077f1c403901fb2cf7d997ab78bf282eb99a26f854c3acbd2d5dde641579"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 68,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/japan.list",
+              "format": "filter",
+              "ruleCount": 68,
+              "sha256": "01e6f935d0ed47ac4b3237c7df62d637542bd4aa8bfb71613cc8bee89a716a32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "malaysia",
+      "baseName": "malaysia",
+      "policy": null,
+      "totalInputRules": 3,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "SouthEastAsia media",
+        "services": [
+          "MY:sooka"
+        ],
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "malaysia.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 3,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/malaysia.json",
+              "format": "source",
+              "ruleCount": 3,
+              "sha256": "cfec117d388060d3ef6c41aedabf20dbc3918de5d877e69d9364f3b4f10bdead",
+              "binary": {
+                "path": "sing-box/malaysia.srs",
+                "status": "compiled",
+                "sha256": "5f53d3266fa06c9585a72c25d8ba42a85010e13163a952e03b8839ee19a300eb"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 3,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/malaysia.yaml",
+              "format": "classical",
+              "ruleCount": 3,
+              "sha256": "16221714e4d9e7dba346be994d67b271aa52ea3c931f1fab9d4960b3b340bd3a"
+            },
+            {
+              "path": "mihomo/domain/malaysia.yaml",
+              "format": "domain",
+              "ruleCount": 3,
+              "sha256": "2c974aa9a71f8a11a56f99fc565caab7a35394c4f04a3aad65719ab1a8b23692",
+              "binary": {
+                "path": "mihomo/domain/malaysia.mrs",
+                "status": "compiled",
+                "sha256": "aa2cd397c72f6cb640190af143e539eb9278d74bc73463f1e2f39222c366a35f"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 3,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/malaysia.list",
+              "format": "rule-set",
+              "ruleCount": 3,
+              "sha256": "f07d748e4f0307fe7315bcf98e3c1255a2c27b00d882cd330ea5aa5ac3d6d253"
+            },
+            {
+              "path": "surge/domain-set/malaysia.txt",
+              "format": "domain-set",
+              "ruleCount": 3,
+              "sha256": "89a24260c72f76ef6bf40e4e5ec4376295b7640f9d8529183c12de3cf836752e"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 3,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/malaysia.list",
+              "format": "filter",
+              "ruleCount": 3,
+              "sha256": "d6e3df4eabf73d51d6132c7a4e019378bf1bbaa74711f5efee845306eeb2df80"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "singapore",
+      "baseName": "singapore",
+      "policy": null,
+      "totalInputRules": 5,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "SouthEastAsia media",
+        "services": [
+          "SG:meWATCH",
+          "SG:StarHub"
+        ],
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "singapore.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 5,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/singapore.json",
+              "format": "source",
+              "ruleCount": 5,
+              "sha256": "71c201b9b665a2c581a68326c4ed0f35a602126735c76b75849e134d8291299e",
+              "binary": {
+                "path": "sing-box/singapore.srs",
+                "status": "compiled",
+                "sha256": "f0b4048b17e7fd9deb0e6571b050cafd71cef659779b3e23a05cffad60644623"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 5,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/singapore.yaml",
+              "format": "classical",
+              "ruleCount": 5,
+              "sha256": "d3fd0caa04fb7b0a233bcc873f9b95f1fededdf754753ee207d88f541976a9c8"
+            },
+            {
+              "path": "mihomo/domain/singapore.yaml",
+              "format": "domain",
+              "ruleCount": 5,
+              "sha256": "bffcf4f75b41be2ebc877c1ae7e9aeb9a48c3e5061e296687b1ca465f9a47049",
+              "binary": {
+                "path": "mihomo/domain/singapore.mrs",
+                "status": "compiled",
+                "sha256": "a2fe8d73cdc57ad7ac64c72e42deff5e94c198f4ed42943498398cc04822d985"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 5,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/singapore.list",
+              "format": "rule-set",
+              "ruleCount": 5,
+              "sha256": "afd1c668e2f41180732537f28ecb07406be080bb0f9f9cd308620ee6385fe45c"
+            },
+            {
+              "path": "surge/domain-set/singapore.txt",
+              "format": "domain-set",
+              "ruleCount": 5,
+              "sha256": "e894d557f90ad54b6ac52fbd880a75c708303f5717263dc10d502549ecce81b9"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 5,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/singapore.list",
+              "format": "filter",
+              "ruleCount": 5,
+              "sha256": "544ade9a78e9098ce3f1ba782dc74e69d29018622ab20dc427261285503b8d73"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "taiwan",
+      "baseName": "taiwan",
+      "policy": null,
+      "totalInputRules": 31,
+      "droppedCount": 0,
+      "metadata": {
+        "group": "Taiwan Media",
+        "services": [
+          "KKTV",
+          "LiTV",
+          "MyVideo",
+          "4GTV",
+          "ofiii",
+          "LineTV.TW",
+          "Hami Video",
+          "CatchPlay+",
+          "Bahamut Anime",
+          "Friday Video"
+        ],
+        "source": "stream.list.json"
+      },
+      "legacyRootPath": "taiwan.json",
+      "targets": {
+        "sing-box": {
+          "convertedCount": 31,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "sing-box/taiwan.json",
+              "format": "source",
+              "ruleCount": 31,
+              "sha256": "1e594fc0fef6da3a0d46fd4a28017a3c446f7a34bb4aff69f3b1aa1ff8351eb5",
+              "binary": {
+                "path": "sing-box/taiwan.srs",
+                "status": "compiled",
+                "sha256": "366696e4f7cfd6acf2b5770db25b0020e293abfb0cb5208912927b96ae959e7e"
+              }
+            }
+          ]
+        },
+        "mihomo": {
+          "convertedCount": 31,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "mihomo/classical/taiwan.yaml",
+              "format": "classical",
+              "ruleCount": 31,
+              "sha256": "ac8c972251a8aafed9cc81454a8e5e88925faebfa6c6309594394caa6db1f1e3"
+            },
+            {
+              "path": "mihomo/domain/taiwan.yaml",
+              "format": "domain",
+              "ruleCount": 31,
+              "sha256": "0b535e8b89389f254e2df06643c77e3204f3520593ff778b8f1b3257d3adafe1",
+              "binary": {
+                "path": "mihomo/domain/taiwan.mrs",
+                "status": "compiled",
+                "sha256": "c038f94fc1c29fc1a996a36e97cc161202515486a36f91152c90fe1bfb9dcd66"
+              }
+            }
+          ]
+        },
+        "surge": {
+          "convertedCount": 31,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "surge/rule-set/taiwan.list",
+              "format": "rule-set",
+              "ruleCount": 31,
+              "sha256": "82fb870e0b95f41fe559d8427fc617392609468b341f80cb164e205c235cc6f4"
+            },
+            {
+              "path": "surge/domain-set/taiwan.txt",
+              "format": "domain-set",
+              "ruleCount": 31,
+              "sha256": "ca271656d3c32d97b950e11b5fa6f23669fadf1ad1a4af701b39746a55d2d4b1"
+            }
+          ]
+        },
+        "quantumult-x": {
+          "convertedCount": 31,
+          "skipped": [],
+          "warnings": [],
+          "files": [
+            {
+              "path": "quantumult-x/taiwan.list",
+              "format": "filter",
+              "ruleCount": 31,
+              "sha256": "79da58a5c9dd73af63e31d63327667b125133f0c4445e162365015a44182fe26"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
